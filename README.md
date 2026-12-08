@@ -32,7 +32,6 @@ src/main/webapp
   WEB-INF/views/
 sql/portal_robotica.sql
 sql/portal_robotica_n2_migracao.sql
-Docs/CHECKLIST-TESTES-N2.md
 ~~~
 
 ## Executar pelo Eclipse
@@ -100,7 +99,7 @@ No terminal, a partir da pasta do projeto:
 mvn clean package
 ~~~
 
-Na verificação de 1º de dezembro de 2026, o build concluiu com sucesso, compilou 43 classes Java, executou 3 testes automatizados de segurança sem falhas e gerou portal-robotica.war. Esse resultado não substitui os testes manuais de integração com PostgreSQL, SMTP e Tomcat. O andamento e as evidências estão em Docs/CHECKLIST-TESTES-N2.md.
+Na verificação de 1º de dezembro de 2026, o build concluiu com sucesso, compilou 43 classes Java, executou 3 testes automatizados de segurança sem falhas e gerou portal-robotica.war. Os testes manuais de integração com PostgreSQL, SMTP e Tomcat devem ser executados no ambiente configurado para a apresentação.
 
 ## Rotas principais
 
