@@ -7,8 +7,16 @@
 <%@ taglib prefix="fmt"
            uri="http://java.sun.com/jsp/jstl/fmt" %>
 
+<%@ taglib prefix="fn"
+           uri="http://java.sun.com/jsp/jstl/functions" %>
+
 <fmt:setLocale value="${sessionScope.idioma}" />
 <fmt:setBundle basename="messages" />
+
+<c:set var="uriAdminAtual"
+       value="${not empty requestScope['javax.servlet.forward.request_uri'] ? requestScope['javax.servlet.forward.request_uri'] : pageContext.request.requestURI}" />
+<c:set var="rotaAdminAtual"
+       value="${fn:substringAfter(uriAdminAtual, pageContext.request.contextPath)}" />
 
 <header class="cabecalho-admin">
 
@@ -91,11 +99,12 @@
                 class="collapse navbar-collapse"
                 id="menuAdmin">
 
-                <ul class="navbar-nav">
+                <ul class="navbar-nav w-100 align-items-lg-center">
 
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaAdminAtual == '/admin/estudantes' ? 'active' : ''}"
+                            aria-current="${rotaAdminAtual == '/admin/estudantes' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/admin/estudantes">
 
                             <fmt:message key="menu.estudantes" />
@@ -103,10 +112,10 @@
                         </a>
                     </li>
 
-
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaAdminAtual == '/admin/coordenadores' ? 'active' : ''}"
+                            aria-current="${rotaAdminAtual == '/admin/coordenadores' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/admin/coordenadores">
 
                             <fmt:message key="admin.header.coordenadores" />
@@ -117,7 +126,8 @@
 
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link ${(rotaAdminAtual == '/admin/atividades' || rotaAdminAtual == '/admin/atividade-periodo') ? 'active' : ''}"
+                            aria-current="${(rotaAdminAtual == '/admin/atividades' || rotaAdminAtual == '/admin/atividade-periodo') ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/admin/atividades">
 
                             <fmt:message key="menu.atividades" />
@@ -128,7 +138,8 @@
 
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaAdminAtual == '/admin/periodos' ? 'active' : ''}"
+                            aria-current="${rotaAdminAtual == '/admin/periodos' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/admin/periodos">
 
                             <fmt:message key="admin.header.periodos" />
@@ -139,7 +150,8 @@
 
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaAdminAtual == '/admin/participacoes' ? 'active' : ''}"
+                            aria-current="${rotaAdminAtual == '/admin/participacoes' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/admin/participacoes">
 
                             <fmt:message key="admin.header.participacoes" />
@@ -147,20 +159,30 @@
                         </a>
                     </li>
 
+                    <li class="nav-item"><a class="nav-link ${rotaAdminAtual == '/admin/conquistas' ? 'active' : ''}" aria-current="${rotaAdminAtual == '/admin/conquistas' ? 'page' : ''}" href="${pageContext.request.contextPath}/admin/conquistas"><fmt:message key="admin.header.conquistas" /></a></li>
+                    <li class="nav-item"><a class="nav-link ${rotaAdminAtual == '/admin/relatorio-periodo' ? 'active' : ''}" aria-current="${rotaAdminAtual == '/admin/relatorio-periodo' ? 'page' : ''}" href="${pageContext.request.contextPath}/admin/relatorio-periodo"><fmt:message key="admin.header.relatorio" /></a></li>
+
+                    <li class="nav-item dropdown usuario-menu ms-lg-auto">
+                        <button class="nav-link dropdown-toggle border-0 ${rotaAdminAtual == '/alterar-senha' ? 'active' : ''}"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-current="${rotaAdminAtual == '/alterar-senha' ? 'page' : ''}">
+                            <c:out value="${sessionScope.usuarioNome}" />
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/"><fmt:message key="admin.header.verPortal" /></a></li>
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/alterar-senha"><fmt:message key="usuario.alterarSenha" /></a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="${pageContext.request.contextPath}/logout">
+                                    <button class="dropdown-item" type="submit"><fmt:message key="usuario.sair" /></button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+
                 </ul>
-
-
-                <div class="ms-lg-auto">
-
-                    <a
-                        href="${pageContext.request.contextPath}/"
-                        class="nav-link">
-
-                        <fmt:message key="admin.header.verPortal" />
-
-                    </a>
-
-                </div>
 
             </div>
 

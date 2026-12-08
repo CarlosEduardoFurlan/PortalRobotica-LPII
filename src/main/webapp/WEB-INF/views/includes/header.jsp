@@ -7,8 +7,16 @@
 <%@ taglib prefix="fmt"
            uri="http://java.sun.com/jsp/jstl/fmt" %>
 
+<%@ taglib prefix="fn"
+           uri="http://java.sun.com/jsp/jstl/functions" %>
+
 <fmt:setLocale value="${sessionScope.idioma}" />
 <fmt:setBundle basename="messages" />
+
+<c:set var="uriPortalAtual"
+       value="${not empty requestScope['javax.servlet.forward.request_uri'] ? requestScope['javax.servlet.forward.request_uri'] : pageContext.request.requestURI}" />
+<c:set var="rotaPortalAtual"
+       value="${fn:substringAfter(uriPortalAtual, pageContext.request.contextPath)}" />
 
 <%-- URLs PARA TROCA DE IDIOMA --%>
 
@@ -146,13 +154,14 @@
                 id="menuPrincipal">
 
 
-                <ul class="navbar-nav">
+                <ul class="navbar-nav w-100">
 
 
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaPortalAtual == '/' || empty rotaPortalAtual ? 'active' : ''}"
+                            aria-current="${rotaPortalAtual == '/' || empty rotaPortalAtual ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/">
 
                             <fmt:message key="menu.inicio" />
@@ -161,11 +170,11 @@
 
                     </li>
 
-
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaPortalAtual == '/sobre' ? 'active' : ''}"
+                            aria-current="${rotaPortalAtual == '/sobre' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/sobre">
 
                             <fmt:message key="menu.sobre" />
@@ -178,7 +187,8 @@
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
+                            class="nav-link ${rotaPortalAtual == '/estudantes' ? 'active' : ''}"
+                            aria-current="${rotaPortalAtual == '/estudantes' ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/estudantes">
 
                             <fmt:message key="menu.estudantes" />
@@ -191,7 +201,8 @@
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
+                            class="nav-link ${(rotaPortalAtual == '/atividades' || rotaPortalAtual == '/atividade') ? 'active' : ''}"
+                            aria-current="${(rotaPortalAtual == '/atividades' || rotaPortalAtual == '/atividade') ? 'page' : ''}"
                             href="${pageContext.request.contextPath}/atividades">
 
                             <fmt:message key="menu.atividades" />
@@ -199,6 +210,27 @@
                         </a>
 
                     </li>
+
+                    <c:choose>
+                        <c:when test="${empty sessionScope.usuarioTipo}">
+                            <li class="nav-item ms-lg-auto"><a class="nav-link ${rotaPortalAtual == '/login' ? 'active' : ''}" aria-current="${rotaPortalAtual == '/login' ? 'page' : ''}" href="${pageContext.request.contextPath}/login"><fmt:message key="menu.acessar" /></a></li>
+                        </c:when>
+                        <c:otherwise>
+                            <li class="nav-item dropdown usuario-menu ms-lg-auto">
+                                <button class="nav-link dropdown-toggle border-0 ${(rotaPortalAtual == '/estudante' || rotaPortalAtual == '/alterar-senha') ? 'active' : ''}"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        aria-current="${(rotaPortalAtual == '/estudante' || rotaPortalAtual == '/alterar-senha') ? 'page' : ''}"><c:out value="${sessionScope.usuarioNome}" /></button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <c:choose><c:when test="${sessionScope.usuarioTipo == 'coordenador'}"><li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin/atividades"><fmt:message key="usuario.administracao" /></a></li></c:when><c:otherwise><li><a class="dropdown-item" href="${pageContext.request.contextPath}/estudante"><fmt:message key="usuario.minhaArea" /></a></li></c:otherwise></c:choose>
+                                    <li><a class="dropdown-item" href="${pageContext.request.contextPath}/alterar-senha"><fmt:message key="usuario.alterarSenha" /></a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><form method="post" action="${pageContext.request.contextPath}/logout"><button class="dropdown-item" type="submit"><fmt:message key="usuario.sair" /></button></form></li>
+                                </ul>
+                            </li>
+                        </c:otherwise>
+                    </c:choose>
 
 
                 </ul>

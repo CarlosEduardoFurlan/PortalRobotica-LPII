@@ -7,6 +7,8 @@ public class Participacao {
 	private String descricaoContribuicao;
 	private String nomeEstudante;
 	private String tituloAtividade;
+	private String situacaoAtividade;
+	private String periodosAtividade;
 	
 	// Construtor vazio
 	public Participacao() {
@@ -69,5 +71,10 @@ public class Participacao {
 	public void setTituloAtividade(String tituloAtividade) {
 	    this.tituloAtividade = tituloAtividade;
 	}
+
+	public String getSituacaoAtividade() { return situacaoAtividade; }
+	public void setSituacaoAtividade(String situacaoAtividade) { this.situacaoAtividade = situacaoAtividade; }
+	public String getPeriodosAtividade() { return periodosAtividade; }
+	public void setPeriodosAtividade(String periodosAtividade) { this.periodosAtividade = periodosAtividade; }
 	
 }
